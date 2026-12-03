@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07102B">
+<title>롱진콘 익스피리언스 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* medicine.longzine.com 디자인 그대로: 네이비 #07102B + 블루 방사형 그라디언트, Outfit 대형 영문 타이틀(5fr) + 국문 설명(7fr), 필 배지, 흰 섹션의 행 리스트, 8px 카드. 단일 테마. */
+:root{--navy:#07102B;--navy2:#0A1636;--deep:#0B1E5B;--blue:#2A56D8;--sky:#BFD3FF;--pale:#DCE6FF;--slate:#4A5A85;--line:#D5DCEB;--out:'Outfit',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:#fff;font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-weight:300}
+p,span,h1,h2,label,li{word-break:keep-all;overflow-wrap:break-word}
+p{margin:0}
+a{color:#fff}a:hover{color:var(--sky)}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sec{width:100%;padding:104px 5%;display:flex;flex-direction:column;gap:56px;position:relative;overflow:hidden}
+.sec>*{position:relative}
+.noise{position:absolute!important;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:soft-light;pointer-events:none}
+.hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.hd h2{margin:0;font-family:var(--out);font-weight:600;font-size:clamp(48px,7vw,112px);line-height:.95;letter-spacing:-.03em;min-width:240px;overflow-wrap:normal}
+.hd .tx{display:flex;flex-direction:column;gap:18px;min-width:280px}
+.hd .tx p:first-child{font-size:20px;font-weight:400;line-height:1.6}
+.hd .tx p+p{font-size:15px;line-height:1.95;color:var(--sky)}
+.pill{border:1.5px solid currentColor;border-radius:999px;padding:8px 16px;font-family:var(--out);font-weight:400;font-size:13px;letter-spacing:.06em}
+.cap{font-family:var(--out);font-weight:500;font-size:12px;letter-spacing:.1em;color:var(--sky)}
+.g2,.g3,.g4,.g5,.g6{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.dark{background:radial-gradient(ellipse 60% 60% at 80% 10%,#1E44B5 0%,rgba(30,68,181,0) 60%),radial-gradient(ellipse 60% 60% at 10% 90%,#163592 0%,rgba(22,53,146,0) 60%),var(--navy2)}
+.white{background:#fff;color:var(--navy)}
+.white .hd .tx p+p,.light .hd .tx p+p{color:var(--slate)}
+.light{color:var(--navy);background:radial-gradient(ellipse 60% 70% at 15% 25%,#C9D8FF 0%,rgba(201,216,255,0) 60%),radial-gradient(ellipse 60% 60% at 85% 80%,#AFC4F5 0%,rgba(175,196,245,0) 60%),#EEF2FA}
+.light .noise{opacity:.12;mix-blend-mode:multiply}
+.card{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.card .n{font-family:var(--out);font-weight:600;font-size:28px}
+.card .t{font-size:18px;font-weight:500}
+.card .d{font-size:14px;line-height:1.85;color:var(--slate)}
+.card.big{padding:36px;gap:16px}
+.card.big .k{font-family:var(--out);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--blue)}
+.card.big .t{font-size:24px;line-height:1.3}
+.card.big .d{line-height:1.9}
+.card.nv{background:var(--navy);color:#EEF2FA;border-color:var(--navy)}
+.card.nv .k{color:#8FA6DE}.card.nv .d{color:var(--sky)}
+@media (max-width:1000px){
+ .sec{padding:56px 6%}
+ .hd{grid-template-columns:1fr;gap:18px}
+ .hd h2{font-size:clamp(40px,12vw,72px)}
+ .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+ .g6{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){.hd h2{font-size:clamp(36px,13vw,56px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{width:100%;padding:22px 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:2}
+header .lg{display:flex;align-items:baseline;gap:12px}
+header .lg b{font-family:var(--out);font-weight:600;font-size:22px;letter-spacing:.02em}
+header .lg span{font-family:var(--out);font-weight:400;font-size:13px;letter-spacing:.1em;color:var(--sky)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:14px;font-weight:400}
+nav a{text-decoration:none}
+nav a.cta,nav a.cta:hover{background:#fff;color:var(--deep);padding:11px 20px;border-radius:999px;font-weight:600}
+@media (max-width:1000px){nav{gap:14px;font-size:13px}}
+</style>
+<header>
+  <div class="lg"><b>LONGZINE</b><span>CON EXPERIENCE 2027</span></div>
+  <nav><a href="#days">2027 구성</a><a href="#review">2026 리뷰</a></nav>
+</header>
+
+<style>
+.hero{padding:56px 5% 72px;gap:36px;background:radial-gradient(ellipse 70% 60% at 20% 20%,#2A56D8 0%,rgba(42,86,216,0) 60%),radial-gradient(ellipse 60% 70% at 85% 70%,#1B3FA8 0%,rgba(27,63,168,0) 60%),radial-gradient(ellipse 90% 50% at 50% 100%,#0E2270 0%,rgba(14,34,112,0) 70%),var(--navy)}
+.hero .top{display:flex;flex-direction:column;gap:32px}
+.hero .wm{display:flex;flex-direction:column;gap:8px}
+.hero .wm b{font-family:var(--out);font-weight:600;font-size:clamp(64px,12vw,184px);line-height:.95;letter-spacing:-.03em}
+.hero .wm span{font-family:var(--out);font-weight:400;font-size:clamp(20px,3vw,44px);letter-spacing:.12em;color:var(--pale)}
+.pills{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hero h1{margin:20px 0 4px;font-weight:600;font-size:clamp(36px,5vw,72px);line-height:1.1;letter-spacing:-.02em;max-width:1000px}
+.hero .s1{font-size:clamp(18px,1.7vw,22px);font-weight:400;line-height:1.5}
+.hero .s2{font-size:clamp(14px,1.2vw,16px);line-height:1.95;max-width:600px;color:var(--sky)}
+.dots{display:flex;align-items:center;padding-top:24px;overflow:hidden}
+.dots div{width:64px;height:64px;flex:0 0 64px;border-radius:50%;margin-right:-10px;border:2px solid var(--navy);overflow:hidden;background:#AEBBD6}
+.dots img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.dots .pl{border:1.5px dashed #8FA6DE;background:none;display:flex;align-items:center;justify-content:center;font-family:var(--out);font-weight:500;font-size:14px}
+.hero .bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero .bot p{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:clamp(13px,1.1vw,15px);line-height:2;letter-spacing:.04em;max-width:760px;color:var(--sky)}
+.hero .bot div{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btnw,.btnw:hover{text-decoration:none;background:#fff;color:var(--deep);padding:18px 32px;border-radius:999px;font-weight:600;font-size:16px}
+@media (max-width:1000px){.hero h1{font-size:clamp(30px,8vw,44px)}}
+</style>
+<section class="sec hero" id="top">
+  <svg class="noise" xmlns="http://www.w3.org/2000/svg"><filter id="g1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g1)"/></svg>
+  <div class="top">
+    <div class="wm"><b>LONGZINE CON</b><span>EXPERIENCE 2027</span></div>
+    <div class="pills"><span class="pill">AUTUMN 2027</span><span class="pill">FRI · SAT · SUN</span><span class="pill">3 DAYS</span></div>
+    <h1>롱진콘 익스피리언스 2027</h1>
+    <p class="s1">롱진콘 토크쇼 + 롱제비티 브랜드존</p>
+    <p class="s2">토크쇼: 전문의, 전문가, 인플루언서, 연예인<br>롱제비티존: EAT, MIND, SLEEP, SKIN, MOVE 카테고리별 대표 브랜드 체험<br>금요일 VIP 데이 + B2B 데이, 토 · 일요일 일반 관람객 오픈</p>
+  </div>
+  <div class="dots">
+    <div><img src="p_talk.jpg" alt=""></div><div><img src="top.jpg" alt=""></div><div><img src="market.jpg" alt=""></div><div><img src="yoga.jpg" alt=""></div><div><img src="p_ownist.jpg" alt=""></div><div><img src="move.jpg" alt=""></div><div><img src="p_artea.jpg" alt=""></div><div><img src="p_cryo.jpg" alt=""></div><div class="pl">+</div>
+  </div>
+  <div class="bot">
+    <p>TALK SHOW / LONGEVITY ZONE / EAT / MIND / SLEEP / SKIN / MOVE / VIP DAY / B2B DAY</p>
+    <div><a class="btnw" href="#review">2026 리뷰 보기</a><span class="cap">HOSTED BY LONGZINE</span></div>
+  </div>
+</section>
+
+<style>
+.rows{display:flex;flex-direction:column;border-top:2px solid var(--navy)}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 260px;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:2px solid var(--navy)}
+.row .pill{justify-self:start;padding:6px 12px;font-weight:500;border-color:var(--navy)}
+.row .m{display:flex;flex-direction:column;gap:10px}
+.row .m .k{font-size:12px;font-weight:500;color:var(--slate);letter-spacing:.06em}
+.row .m .t{font-size:20px;font-weight:500}
+.row .m .d{font-size:14px;line-height:1.9;color:var(--slate)}
+.row .r{font-size:14px;font-weight:500;line-height:1.7}
+.row.hl{background:#F3F6FD;margin:0 -16px;padding:30px 16px;border-radius:8px}
+.row.hl .pill{background:var(--navy);color:#fff}
+@media (max-width:1000px){.row{display:flex;flex-direction:column;gap:10px}.row.hl{margin:0;padding:20px 12px}.row .pill{align-self:flex-start}}
+</style>
+<section class="sec white" id="days">
+  <div class="hd">
+    <h2>3 DAYS</h2>
+    <div class="tx"><p>2027년 가을, 금 · 토 · 일</p><p>롱진콘 토크쇼와 롱제비티 브랜드존을 함께 여는 롱진 단독 행사. 금요일은 VIP와 업계, 토 · 일요일은 일반 관람객에게 엽니다. 일정과 장소는 확정 후 공개합니다.</p></div>
+  </div>
+
+  <div class="spon">
+    <div class="sl">
+      <span>MAIN SPONSOR</span>
+      <b>2027 롱진콘 익스피리언스<br>메인 스폰서를 모집합니다</b>
+      <p>2026년 엑스포 안에서 운영한 롱진콘과 롱제비티존을 2027년에는 단독 행사로 엽니다.</p>
+    </div>
+    <div class="cmp">
+      <div class="ch"><span></span><span>2026</span><span>2027</span></div>
+      <div><span>형태</span><span>엑스포 공식 파트너</span><b>롱진 단독 행사</b></div>
+      <div><span>금요일</span><span>일반 관람</span><b>VIP 데이 + B2B 데이<br>의사 심포지엄</b></div>
+      <div><span>토크쇼</span><span>전문의 + 게스트<br>3일 14세션</span><b>전문의 · 전문가<br>인플루언서 · 연예인</b></div>
+      <div><span>브랜드존</span><span>28개 브랜드</span><b>EAT · MIND · SLEEP · SKIN · MOVE<br>카테고리별 대표 브랜드</b></div>
+    </div>
+  </div>
+
+  <div class="rows">
+    <div class="row hl"><span class="pill">FRI</span><div class="m"><span class="k">DAY 1 · VIP DAY + B2B DAY</span><span class="t">초청 VIP 프리뷰, 의사 심포지엄</span><span class="d">초청 VIP의 롱제비티존 사전 관람 · 의사 대상 롱제비티 의학 심포지엄 · 의료진, 브랜드, 유통, 미디어 네트워킹</span></div><span class="r">초청 VIP<br>의사 · 의료진<br>브랜드 · 업계 관계자</span></div>
+    <div class="row"><span class="pill">SAT</span><div class="m"><span class="k">DAY 2 · PUBLIC OPEN</span><span class="t">일반 관람객 오픈</span><span class="d">롱진콘 토크쇼 · 롱제비티존 브랜드 체험 · 모닝 클래스</span></div><span class="r">일반 관람객</span></div>
+    <div class="row"><span class="pill">SUN</span><div class="m"><span class="k">DAY 3 · PUBLIC OPEN</span><span class="t">일반 관람객 오픈</span><span class="d">롱진콘 토크쇼 · 롱제비티존 브랜드 체험 · 모닝 클래스</span></div><span class="r">일반 관람객</span></div>
+  </div>
+
+  <div class="g2">
+    <div class="card big"><span class="k">LONGZINE CON · TALK SHOW</span><span class="t">롱진콘 토크쇼</span><span class="d">전문의와 게스트가 한 무대에서 대화하는 형식.</span>
+      <div class="chips"><span>전문의</span><span>전문가</span><span>인플루언서</span><span>연예인</span></div>
+      <span class="ref">2026 · 3일 14세션. 전문의, 교수, 작가, 프로골퍼, 모델, 크리에이터 출연</span></div>
+    <div class="card big"><span class="k">LONGEVITY ZONE · BRAND EXPERIENCE</span><span class="t">롱제비티 브랜드존</span><span class="d">카테고리별 대표 브랜드가 참여하는 체험존. 관람객이 제품을 직접 경험합니다.</span>
+      <div class="chips"><span>EAT</span><span>MIND</span><span>SLEEP</span><span>SKIN</span><span>MOVE</span></div>
+      <span class="ref">2026 · 28개 브랜드 입점</span></div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3)}
+.stats div{padding:24px 16px 0 0;display:flex;flex-direction:column;gap:8px}
+.stats b{font-family:var(--out);font-weight:600;font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--sky)}
+.ph6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ph6 figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.ph6 img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.ph6 figcaption{font-size:12px;color:var(--sky)}
+.ph6 .a{grid-column:span 3}.ph6 .b{grid-column:span 2}
+.names{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:clamp(13px,1.1vw,15px);line-height:2;letter-spacing:.04em;color:var(--sky);max-width:900px}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.ph6 .a,.ph6 .b{grid-column:span 6}}
+
+.sub{display:flex;align-items:baseline;gap:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:24px}
+.sub b{font-family:var(--out);font-weight:600;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.02em;line-height:1}
+.sub span{font-size:14px;color:var(--sky)}
+
+#review .row{border-bottom:1px solid rgba(255,255,255,.2);padding:22px 0}
+#review .row:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+#review .row .pill{border-color:#fff}
+#review .row .m .k{color:var(--sky)}
+#review .row .r{font-weight:400;color:var(--pale)}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.shots img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.18)}
+.shots img.r32{aspect-ratio:8/5}
+.shots.tall img{aspect-ratio:4/5}
+.shots figcaption{font-size:12px;color:var(--sky)}
+@media (max-width:1000px){.g4.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spon{color:#fff;border-radius:8px;padding:48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;background:radial-gradient(ellipse 70% 90% at 85% 10%,#2A56D8 0%,rgba(42,86,216,0) 65%),radial-gradient(ellipse 60% 80% at 5% 100%,#1B3FA8 0%,rgba(27,63,168,0) 60%),var(--navy)}
+.spon .sl{display:flex;flex-direction:column;gap:18px}
+.spon .sl span{font-family:var(--out);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--sky)}
+.spon .sl b{font-weight:600;font-size:clamp(26px,3vw,44px);line-height:1.25;letter-spacing:-.02em}
+.spon .sl p{font-size:15px;line-height:1.9;color:var(--pale)}
+.cmp{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.3)}
+.cmp>div{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px;line-height:1.6;align-items:start}
+.cmp span:first-child{font-size:13px;color:var(--sky)}
+.cmp span{color:var(--pale)}
+.cmp b{font-weight:500;color:#fff}
+.cmp .ch span{font-family:var(--out);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--sky)}
+@media (max-width:600px){.cmp>div{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:13px}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy)}
+.nums div{padding:24px 16px 0 0;display:flex;flex-direction:column;gap:8px}
+.nums b{font-family:'Outfit','Noto Sans KR',sans-serif;font-weight:600;font-size:clamp(40px,5.4vw,80px);line-height:1;letter-spacing:-.03em}
+.nums span{font-size:14px;color:var(--slate)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--navy);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.card .ref{font-size:13px;color:var(--slate);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:1000px){.spon{grid-template-columns:1fr;padding:28px 22px;gap:24px}.nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+.lgs{display:flex;flex-wrap:wrap;align-items:center;gap:26px 44px;padding-top:8px}
+.lgs img{width:auto;opacity:.92}
+.lgs span{font-family:var(--out);font-weight:500;font-size:13px;letter-spacing:.1em;color:var(--sky)}
+.dayh{display:flex;align-items:baseline;gap:14px;padding:34px 0 12px;border-bottom:1.5px solid #fff}
+.dayh b{font-family:var(--out);font-weight:600;font-size:22px;letter-spacing:.02em}
+.dayh span{font-family:var(--out);font-size:12px;letter-spacing:.1em;color:var(--sky)}
+</style>
+<style>
+.ph4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph4 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+@media (max-width:1000px){.ph4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec dark" id="review">
+  <div class="hd">
+    <h2>2026<br>REVIEW</h2>
+    <div class="tx"><p>약 19,000명이 찾은 행사를 공식 파트너사로 성공적으로 마무리했습니다</p><p>2026 웰니스 &amp; 마인드케어 엑스포 · 2026.11.20–22 · 코엑스 C홀<br>롱진 운영: 롱진콘 특설무대, 롱제비티존</p></div>
+  </div>
+  <div class="stats">
+    <div><b>19,000</b><span>방문객 (약)</span></div>
+    <div><b>3</b><span>일</span></div>
+    <div><b>14</b><span>롱진콘 세션</span></div>
+    <div><b>28</b><span>롱제비티존 입점 브랜드</span></div>
+  </div>
+
+  <div class="g3 shots">
+    <figure><img src="hero.jpg" alt="롱진콘 특설무대와 객석"><figcaption>롱진콘 특설무대 · 11.22 SUN</figcaption></figure>
+    <figure><img src="p_talk.jpg" alt="롱진콘 토크 무대의 세 출연자"><figcaption>롱진콘 토크 · 11.22 SUN</figcaption></figure>
+    <figure><img src="p_lecture.jpg" alt="강연을 듣는 객석"><figcaption>11.22 SUN</figcaption></figure>
+    <figure><img src="top.jpg" alt="위에서 본 롱진콘 객석"><figcaption>11.21 SAT</figcaption></figure>
+    <figure><img src="session.jpg" alt="세션을 기다리는 객석"><figcaption>11.21 SAT</figcaption></figure>
+    <figure><img src="yoga.jpg" alt="무대 앞 요가 클래스"><figcaption>SMCC 요가 · 11.22 SUN</figcaption></figure>
+  </div>
+
+  <div class="sub"><b>TALK SHOW</b><span>롱진콘 · LONGEVITY TALK CONCERT 2026 · 3일 14세션</span></div>
+  <div class="g3 shots tall">
+    <figure><img src="post2.jpg" alt="11.20 금요일 라인업 포스터"><figcaption>11.20 FRI</figcaption></figure>
+    <figure><img src="post3.jpg" alt="11.21 토요일 라인업 포스터"><figcaption>11.21 SAT</figcaption></figure>
+    <figure><img src="post4.jpg" alt="11.22 일요일 라인업 포스터"><figcaption>11.22 SUN</figcaption></figure>
+  </div>
+
+
+  <div class="sub"><b>LONGEVITY ZONE</b><span>입점 브랜드 28개</span></div>
+  <div class="g4 shots">
+    <figure><img src="p_cryo.jpg" alt="롱제비티존 크라이오 체험"></figure>
+    <figure><img src="market.jpg" alt="롱제비티존을 채운 관람객"></figure>
+    <figure><img src="p_buy.jpg" alt="부스에서 제품을 구매하는 관람객"></figure>
+    <figure><img src="p_ownist.jpg" alt="오니스트 부스"></figure>
+    <figure><img src="p_artea.jpg" alt="아티 부스"></figure>
+    <figure><img src="p_myopt.jpg" alt="마이옵티멀 부스의 체성분 측정"></figure>
+    <figure><img src="p_wheel.jpg" alt="윔센터 부스 이벤트"></figure>
+    <figure><img src="p_joodoc.jpg" alt="주닥 제품 진열"></figure>
+    <figure><img src="p_hat.jpg" alt="사우나마켓 제품"></figure>
+    <figure><img src="p_arih.jpg" alt="현장에서 제공된 음료"></figure>
+    <figure><img src="p_cal.jpg" alt="THE 1000 CAL CLUB 경기장"></figure>
+    <figure><img src="move.jpg" alt="로잉머신 챌린지"></figure>
+  </div>
+  <div class="lgs">
+    <img src="lw_zen.png" alt="젠제네틱스" style="height:22px">
+    <img src="lw_ownist.png" alt="오니스트" style="height:26px">
+    <img src="lw_artea.png" alt="아티" style="height:28px">
+    <img src="lw_myoptimal.png" alt="마이옵티멀" style="height:22px">
+    <img src="lw_joodoc.png" alt="주닥" style="height:22px">
+    <img src="lw_wim.png" alt="윔센터" style="height:22px">
+    <img src="lw_bumin.png" alt="부민병원그룹" style="height:22px">
+    <img src="lw_sauna.png" alt="사우나마켓" style="height:44px">
+    <img src="lw_smcc.png" alt="SMCC" style="height:22px">
+    <span>+ 19 BRANDS</span>
+  </div>
+</section>
+
+<style>
+footer{width:100%;padding:64px 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;background:var(--navy)}
+footer .a{display:flex;flex-direction:column;gap:14px}
+footer .a b{font-family:var(--out);font-weight:600;font-size:clamp(32px,4vw,56px);letter-spacing:-.02em;line-height:1}
+footer .a>span{font-family:var(--out);font-size:14px;font-weight:400;letter-spacing:.12em;color:var(--sky)}
+footer .pill{padding:6px 12px;font-size:11px}
+footer .c{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--pale)}
+footer .c a{text-decoration:none}
+footer .c small{font-size:12px;color:var(--sky);letter-spacing:.08em}
+@media (max-width:1000px){footer{padding:48px 6%}}
+</style>
+<footer>
+  <div class="a"><b>LONGZINE</b><span>CON EXPERIENCE 2027</span><div class="pills"><span class="pill">AUTUMN 2027</span><span class="pill">FRI · SAT · SUN</span></div></div>
+  <div class="c"><small>INSTAGRAM</small><span>@long.zine</span><span class="cap" style="margin-top:12px">HOSTED BY LONGZINE</span></div>
+</footer>
+</body>
+</html>
